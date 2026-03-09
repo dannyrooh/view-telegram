@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Video Manager</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Telegram Video Manager</h1>
+            <div class="header-actions">
+                <button id="btn-fetch" onclick="fetchVideos()">Atualizar Videos</button>
+                <div class="filters">
+                    <button class="filter active" data-filter="all" onclick="filterVideos('all', this)">Todos</button>
+                    <button class="filter" data-filter="unwatched" onclick="filterVideos('unwatched', this)">Nao Assistidos</button>
+                    <button class="filter" data-filter="watched" onclick="filterVideos('watched', this)">Assistidos</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Auth Modal -->
+        <div id="auth-modal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <h2>Autenticacao Telegram</h2>
+                <p id="auth-message">Digite o codigo enviado ao seu Telegram:</p>
+                <input type="text" id="auth-input" placeholder="Codigo de verificacao">
+                <button onclick="submitAuth()">Enviar</button>
+            </div>
+        </div>
+
+        <!-- Video Player Modal -->
+        <div id="player-modal" class="modal" style="display:none;" onclick="closePlayer(event)">
+            <div class="player-content">
+                <button class="close-btn" onclick="closePlayerDirect()">&times;</button>
+                <video id="video-player" controls autoplay>
+                    <source src="" type="video/mp4">
+                </video>
+                <p id="player-title"></p>
+            </div>
+        </div>
+
+        <!-- Video List -->
+        <div id="loading" style="display:none;">
+            <div class="spinner"></div>
+            <p>Carregando...</p>
+        </div>
+
+        <div id="video-grid" class="video-grid"></div>
+
+        <div id="empty-state" class="empty-state" style="display:none;">
+            <p>Nenhum video encontrado. Clique em "Atualizar Videos" para buscar do canal.</p>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
